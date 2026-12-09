@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameMate · 搭子陪玩社区</title>
+  <link rel="stylesheet" href="design.css?v=22">
+</head>
+<body class="home-page motion-ready">
+
+<!-- ========== 顶部导航 ========== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-icon">G</span>
+      GameMate
+    </a>
+
+    <div class="nav__search">
+      <svg class="nav__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input placeholder="搜索游戏 / 搭子昵称 / 关键字…">
+    </div>
+
+    <div class="nav__toggle">
+      <button class="nav__toggle-btn is-active" data-type="all">全部</button>
+      <button class="nav__toggle-btn" data-type="team">组队</button>
+      <button class="nav__toggle-btn" data-type="play">陪玩</button>
+    </div>
+
+    <div class="nav__right">
+      <a class="nav__link" href="filter.html">筛选</a>
+      <a class="nav__link" href="favorites.html">收藏</a>
+      <a class="nav__link" href="publish.html">
+        <span class="btn--nav-primary">＋ 发帖</span>
+      </a>
+      <a href="profile.html" class="nav__avatar"><img src="assets/avatar-wanfeng.jpg" alt="晚风不凉的头像"></a>
+    </div>
+  </div>
+</header>
+
+<!-- ========== Hero 首屏 ========== -->
+<section class="hero container">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__layout glass-frame flow-glow" style="--flow-x: 378.666748046875px; --flow-y: 402.666748046875px;">
+    <!-- 标语轮播层：纯 CSS，无外部依赖 -->
+    <div class="hero__stage-stage" aria-hidden="true">
+      <div class="hero__headline is-visible" data-idx="0">找个搭子<br>一起开黑<br>快乐游戏</div>
+      <div class="hero__headline" data-idx="1">今夜在线<br>轻松组队<br>不卷上分</div>
+      <div class="hero__headline" data-idx="2">语音陪伴<br>稳定开黑<br>好评如潮</div>
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__content">
+      <div class="hero__eyebrow">
+        <span>轻松组队 · 娱乐陪伴开黑</span>
+        <span>2026 · 社区搭子精选</span>
+      </div>
+      <h1 class="hero__title">
+        找个<span>搭子</span>，<br>一起快乐打游戏。
+      </h1>
+      <p class="hero__desc">
+        这里没有代练、没有上分压力。只有想一起玩、想一起唠嗑的朋友。
+        无论是缺人开黑，还是想找个能教你新套路的好脾气陪玩，都能在这里找到。
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg btn--magnetic" href="#posts" data-magnetic="" style="--glow-x: 39.60004253356633px; --glow-y: -37.92400452199646px;">立即寻找搭子&nbsp;</a>
+        <a class="btn btn--ghost btn--lg" href="publish.html">＋ 发布招募</a>
+      </div>
+
+      <div class="hero__stage-controls">
+        <button class="hero__arrow" id="hero-prev" type="button" aria-label="向左旋转立方体">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+        </button>
+        <button class="hero__arrow" id="hero-next" type="button" aria-label="向右旋转立方体">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+        <div class="hero__dots" role="group" aria-label="切换首屏标语">
+          <button class="hero__dot is-active" type="button" aria-label="标语一"></button>
+          <button class="hero__dot" type="button" aria-label="标语二"></button>
+          <button class="hero__dot" type="button" aria-label="标语三"></button>
+        </div>
+        <span class="hero__drag-hint">拖动立方体可旋转</span>
+      </div>
+      <div class="hero__stats">
+        <div>
+          <div class="hero__stat-num">1,284</div>
+          <div class="hero__stat-label">今日在线搭子</div>
+        </div>
+        <div>
+          <div class="hero__stat-num">326</div>
+          <div class="hero__stat-label">今日新发布</div>
+        </div>
+        <div>
+          <div class="hero__stat-num">4.9</div>
+          <div class="hero__stat-label">陪玩平均好评</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧速配面板：由 JS 渲染 3 条推荐 -->
+    <aside class="hero__panel">
+      <div class="hero__panel-head">
+        <span class="hero__panel-title">今日速配</span>
+        <span class="hero__panel-sub">按在线时段推荐</span>
+      </div>
+      <div id="hero-panel-list">
+    <a class="hero__panel-item" href="detail.html?id=1">
+      <span class="hero__panel-avatar" style="--h:330"><img src="assets/avatar-wanfeng.jpg" alt="晚风不凉的头像" loading="lazy"></span>
+      <span>
+        <span class="hero__panel-name">晚风不凉</span>
+        <div class="hero__panel-meta">英雄联盟 · 今晚 19:00-23:00</div>
+      </span>
+      <span class="hero__panel-tag hero__panel-tag--team">组队</span>
+    </a>
+    <a class="hero__panel-item" href="detail.html?id=3">
+      <span class="hero__panel-avatar" style="--h:210"><img src="assets/avatar-juzi.jpg" alt="橘子汽水的头像" loading="lazy"></span>
+      <span>
+        <span class="hero__panel-name">橘子汽水</span>
+        <div class="hero__panel-meta">和平精英 · 每晚 20:00 后</div>
+      </span>
+      <span class="hero__panel-tag hero__panel-tag--team">组队</span>
+    </a>
+    <a class="hero__panel-item" href="detail.html?id=7">
+      <span class="hero__panel-avatar" style="--h:265"><img src="assets/avatar-nanfeng.jpg" alt="南风知意的头像" loading="lazy"></span>
+      <span>
+        <span class="hero__panel-name">南风知意</span>
+        <div class="hero__panel-meta">王者荣耀 · 今晚 20:00 后</div>
+      </span>
+      <span class="hero__panel-tag hero__panel-tag--team">组队</span>
+    </a></div>
+      <a class="hero__panel-more" href="filter.html">查看全部搭子 →</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ========== 热门游戏快捷筛选 ========== -->
+<section class="container game-strip is-in" data-reveal="" style="--rd: 0ms;">
+  <div class="game-strip__frame glass-frame">
+    <div class="game-strip__head">
+      <span class="game-strip__title">热门游戏</span>
+      <span class="game-strip__hint">点一下，快速找到同好</span>
+    </div>
+    <div class="game-strip__row" id="game-strip-row"><button class="game-chip is-active" data-game="all">
+      <span class="game-chip__icon">全</span>
+      <span class="game-chip__name">全部</span>
+      <span class="game-chip__count">7</span>
+    </button><button class="game-chip " data-game="lol">
+      <span class="game-chip__icon"><img src="assets/game-lol.jpg" alt="英雄联盟游戏画面" loading="lazy"></span>
+      <span class="game-chip__name">英雄联盟</span>
+      <span class="game-chip__count">1</span>
+    </button><button class="game-chip " data-game="val">
+      <span class="game-chip__icon"><img src="assets/game-val.jpg" alt="无畏契约游戏画面" loading="lazy"></span>
+      <span class="game-chip__name">无畏契约</span>
+      <span class="game-chip__count">1</span>
+    </button><button class="game-chip " data-game="pubg">
+      <span class="game-chip__icon"><img src="assets/game-pubg.jpg" alt="和平精英游戏画面" loading="lazy"></span>
+      <span class="game-chip__name">和平精英</span>
+      <span class="game-chip__count">1</span>
+    </button><button class="game-chip " data-game="delta">
+      <span class="game-chip__icon"><img src="assets/game-delta.jpg" alt="三角洲行动游戏画面" loading="lazy"></span>
+      <span class="game-chip__name">三角洲行动</span>
+      <span class="game-chip__count">1</span>
+    </button><button class="game-chip " data-game="steam">
+      <span class="game-chip__icon"><img src="assets/game-steam.jpg" alt="Steam 游戏游戏画面" loading="lazy"></span>
+      <span class="game-chip__name">Steam 游戏</span>
+      <span class="game-chip__count">1</span>
+    </button><button class="game-chip " data-game="naraka">
+      <span class="game-chip__icon"><img src="assets/game-naraka.jpg" alt="永劫无间游戏画面" loading="lazy"></span>
+      <span class="game-chip__name">永劫无间</span>
+      <span class="game-chip__count">1</span>
+    </button><button class="game-chip " data-game="cs2">
+      <span class="game-chip__icon"><img src="assets/game-cs2.jpg" alt="CS2游戏画面" loading="lazy"></span>
+      <span class="game-chip__name">CS2</span>
+      <span class="game-chip__count">0</span>
+    </button><button class="game-chip " data-game="mc">
+      <span class="game-chip__icon"><img src="assets/game-mc.jpg" alt="我的世界游戏画面" loading="lazy"></span>
+      <span class="game-chip__name">我的世界</span>
+      <span class="game-chip__count">0</span>
+    </button><button class="game-chip " data-game="hok">
+      <span class="game-chip__icon"><img src="assets/game-hok.jpg" alt="王者荣耀游戏画面" loading="lazy"></span>
+      <span class="game-chip__name">王者荣耀</span>
+      <span class="game-chip__count">1</span>
+    </button></div>
+  </div>
+</section>
+
+<!-- ========== 近期开黑日程：参考三列内容卡版式 ========== -->
+<section class="container home-section" aria-labelledby="schedule-title">
+  <div class="home-section__head">
+    <div>
+      <span class="home-section__eyebrow">[ 近期开黑 ]</span>
+      <h2 class="home-section__title" id="schedule-title">近期开黑日程</h2>
+      <p class="home-section__desc">从今晚到周末，先看看谁的在线时间和你合拍。</p>
+    </div>
+    <a class="home-section__action" href="filter.html">查看完整日程 <span>→</span></a>
+  </div>
+  <div class="schedule-grid" id="schedule-grid">
+      <a class="schedule-card" href="detail.html?id=1" style="--h:330">
+        <div class="schedule-card__visual">
+          <div class="schedule-card__visual-top">
+            <span class="schedule-card__pill">今晚在线</span>
+            <span class="schedule-card__pill">队友招募</span>
+          </div>
+          <div class="schedule-card__lineup" aria-hidden="true">
+            <span class="schedule-card__avatar"><img src="assets/avatar-wanfeng.jpg" alt="晚风不凉的头像" loading="lazy"></span>
+            <span class="schedule-card__plus">+</span>
+            <span class="schedule-card__game-symbol"><img src="assets/game-lol.jpg" alt="英雄联盟游戏画面" loading="lazy"></span>
+          </div>
+        </div>
+        <div class="schedule-card__body">
+          <div class="schedule-card__title">英雄联盟 · 排位</div>
+          <div class="schedule-card__meta">
+            <span>今晚 19:00-23:00</span>
+            <span>PC / 主机</span>
+          </div>
+          <div class="schedule-card__foot">
+            <span class="schedule-card__person">
+              <span class="schedule-card__person-avatar"><img src="assets/avatar-wanfeng.jpg" alt="晚风不凉的头像" loading="lazy"></span>
+              <span>晚风不凉</span>
+            </span>
+            <span class="schedule-card__link">查看详情 →</span>
+          </div>
+        </div>
+      </a>
+      <a class="schedule-card" href="detail.html?id=2" style="--h:330">
+        <div class="schedule-card__visual">
+          <div class="schedule-card__visual-top">
+            <span class="schedule-card__pill">周末在线</span>
+            <span class="schedule-card__pill">娱乐陪玩</span>
+          </div>
+          <div class="schedule-card__lineup" aria-hidden="true">
+            <span class="schedule-card__avatar"><img src="assets/avatar-xingci.jpg" alt="星辞Sora的头像" loading="lazy"></span>
+            <span class="schedule-card__plus">+</span>
+            <span class="schedule-card__game-symbol"><img src="assets/game-val.jpg" alt="无畏契约游戏画面" loading="lazy"></span>
+          </div>
+        </div>
+        <div class="schedule-card__body">
+          <div class="schedule-card__title">无畏契约 · 娱乐</div>
+          <div class="schedule-card__meta">
+            <span>周末全天在线</span>
+            <span>PC / 主机</span>
+          </div>
+          <div class="schedule-card__foot">
+            <span class="schedule-card__person">
+              <span class="schedule-card__person-avatar"><img src="assets/avatar-xingci.jpg" alt="星辞Sora的头像" loading="lazy"></span>
+              <span>星辞Sora</span>
+            </span>
+            <span class="schedule-card__link">查看详情 →</span>
+          </div>
+        </div>
+      </a>
+      <a class="schedule-card" href="detail.html?id=3" style="--h:210">
+        <div class="schedule-card__visual">
+          <div class="schedule-card__visual-top">
+            <span class="schedule-card__pill">今晚在线</span>
+            <span class="schedule-card__pill">队友招募</span>
+          </div>
+          <div class="schedule-card__lineup" aria-hidden="true">
+            <span class="schedule-card__avatar"><img src="assets/avatar-juzi.jpg" alt="橘子汽水的头像" loading="lazy"></span>
+            <span class="schedule-card__plus">+</span>
+            <span class="schedule-card__game-symbol"><img src="assets/game-pubg.jpg" alt="和平精英游戏画面" loading="lazy"></span>
+          </div>
+        </div>
+        <div class="schedule-card__body">
+          <div class="schedule-card__title">和平精英 · 开黑</div>
+          <div class="schedule-card__meta">
+            <span>每晚 20:00 后</span>
+            <span>PC / 主机</span>
+          </div>
+          <div class="schedule-card__foot">
+            <span class="schedule-card__person">
+              <span class="schedule-card__person-avatar"><img src="assets/avatar-juzi.jpg" alt="橘子汽水的头像" loading="lazy"></span>
+              <span>橘子汽水</span>
+            </span>
+            <span class="schedule-card__link">查看详情 →</span>
+          </div>
+        </div>
+      </a></div>
+</section>
+
+<!-- ========== 社区活跃搭子：横向大焦点卡版式 ========== -->
+<section class="container home-section" aria-labelledby="spotlight-title">
+  <div class="home-section__head">
+    <div>
+      <span class="home-section__eyebrow">[ 社区精选 ]</span>
+      <h2 class="home-section__title" id="spotlight-title">认识本周活跃搭子</h2>
+      <p class="home-section__desc">信息完整、在线稳定，也愿意照顾新手队友。</p>
+    </div>
+    <div class="home-section__controls" aria-label="切换活跃搭子">
+      <button class="home-section__arrow" type="button" data-spotlight-dir="-1" aria-label="上一组活跃搭子">←</button>
+      <button class="home-section__arrow" type="button" data-spotlight-dir="1" aria-label="下一组活跃搭子">→</button>
+    </div>
+  </div>
+  <div class="spotlight-track" id="spotlight-track">
+    <a class="spotlight-card" href="detail.html?id=4" style="--h:150">
+      <div class="spotlight-card__top">
+        <span class="spotlight-card__type spotlight-card__type--play">娱乐陪玩</span>
+        <span>周二周四全天</span>
+      </div>
+      <div class="spotlight-card__art" aria-hidden="true">
+        <span class="spotlight-card__game-mark"><img src="assets/game-delta.jpg" alt="三角洲行动游戏画面" loading="lazy"></span>
+      </div>
+      <div class="spotlight-card__content">
+        <div class="spotlight-card__profile">
+          <span class="spotlight-card__avatar"><img src="assets/avatar-yunqi.jpg" alt="云栖Violet的头像" loading="lazy"></span>
+          <span>
+            <span class="spotlight-card__name">云栖Violet</span>
+            <span class="spotlight-card__sub">好评 98% · PC / 主机</span>
+          </span>
+        </div>
+        <h3>三角洲行动 · 娱乐</h3>
+        <p>烽火地带和全面战场都能约，跑刀摸金或团队配合都行，新手路线我带，轻松不催进度。</p>
+      </div>
+      <span class="spotlight-card__cta" aria-hidden="true">→</span>
+    </a>
+    <a class="spotlight-card" href="detail.html?id=6" style="--h:265">
+      <div class="spotlight-card__top">
+        <span class="spotlight-card__type spotlight-card__type--play">娱乐陪玩</span>
+        <span>固定周三六</span>
+      </div>
+      <div class="spotlight-card__art" aria-hidden="true">
+        <span class="spotlight-card__game-mark"><img src="assets/game-naraka.jpg" alt="永劫无间游戏画面" loading="lazy"></span>
+      </div>
+      <div class="spotlight-card__content">
+        <div class="spotlight-card__profile">
+          <span class="spotlight-card__avatar"><img src="assets/avatar-yexun.jpg" alt="夜巡者Nox的头像" loading="lazy"></span>
+          <span>
+            <span class="spotlight-card__name">夜巡者Nox</span>
+            <span class="spotlight-card__sub">好评 98% · PC / 主机</span>
+          </span>
+        </div>
+        <h3>永劫无间 · 排位</h3>
+        <p>传火陪玩！太刀/阔刀双修，带你练振刀节奏，娱乐心态但认真教学。</p>
+      </div>
+      <span class="spotlight-card__cta" aria-hidden="true">→</span>
+    </a>
+    <a class="spotlight-card" href="detail.html?id=5" style="--h:265">
+      <div class="spotlight-card__top">
+        <span class="spotlight-card__type ">组队招募</span>
+        <span>随缘在线</span>
+      </div>
+      <div class="spotlight-card__art" aria-hidden="true">
+        <span class="spotlight-card__game-mark"><img src="assets/game-steam.jpg" alt="Steam 游戏游戏画面" loading="lazy"></span>
+      </div>
+      <div class="spotlight-card__content">
+        <div class="spotlight-card__profile">
+          <span class="spotlight-card__avatar"><img src="assets/avatar-mumian.jpg" alt="木棉不是棉花的头像" loading="lazy"></span>
+          <span>
+            <span class="spotlight-card__name">木棉不是棉花</span>
+            <span class="spotlight-card__sub">好评 98% · PC / 主机</span>
+          </span>
+        </div>
+        <h3>Steam 游戏 · 开黑</h3>
+        <p>Steam 联机游戏都可以约，双人成行、胡闹厨房或生存建造都行，找合得来的队友一起开黑。</p>
+      </div>
+      <span class="spotlight-card__cta" aria-hidden="true">→</span>
+    </a></div>
+</section>
+
+<!-- ========== 组队小指南 ========== -->
+<section class="container home-guide" aria-label="组队小指南">
+  <div class="home-guide__frame glass-frame">
+    <div class="home-guide__intro">
+      <span class="home-guide__eyebrow">组队小指南</span>
+      <h2>开局之前，先找到同频的人。</h2>
+      <p>三个小步骤，减少等待与沟通成本。</p>
+    </div>
+    <ol class="home-guide__steps">
+      <li class="home-guide__step">
+        <span class="home-guide__num">01</span>
+        <div>
+          <h3>选游戏与设备</h3>
+          <p>先找到同平台的同好</p>
+        </div>
+      </li>
+      <li class="home-guide__step">
+        <span class="home-guide__num">02</span>
+        <div>
+          <h3>对齐上线时间</h3>
+          <p>确认时段，开局不等人</p>
+        </div>
+      </li>
+      <li class="home-guide__step">
+        <span class="home-guide__num">03</span>
+        <div>
+          <h3>说明这局期待</h3>
+          <p>轻松闲聊或默契配合</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== 主体：卡片流 ========== -->
+<section class="container" id="posts" style="padding-bottom: var(--sp-16)">
+  <div class="section-head is-in" data-reveal="" style="--rd: 70ms;">
+    <div>
+      <h2 class="section-head__title" id="home-title">全部搭子</h2>
+      <p class="home-posts__sub">看看大家的游戏、时段和期待，找到合拍的一局。</p>
+    </div>
+    <a class="section-head__link" href="filter.html">高级筛选 →</a>
+  </div>
+
+  <div class="post-grid" id="home-grid">
+  <a class="post-card" href="detail.html?id=1" data-type="team" data-game="lol" data-device="pc">
+    <div class="post-card__head">
+      <div class="post-card__avatar" style="--h:330"><img src="assets/avatar-wanfeng.jpg" alt="晚风不凉的头像" loading="lazy"></div>
+      <div class="post-card__user">
+        <div class="post-card__name">
+          晚风不凉
+          <span class="post-card__name-chip chip-leader">招募</span>
+        </div>
+        <div class="post-card__meta">今晚 19:00-23:00</div>
+      </div>
+    </div>
+
+    <div class="post-card__game">
+      <div class="post-card__game-icon"><img src="assets/game-lol.jpg" alt="英雄联盟游戏画面" loading="lazy"></div>
+      <div class="post-card__game-info">
+        <div class="post-card__game-name">英雄联盟</div>
+        <div class="post-card__game-sub">排位</div>
+      </div>
+    </div>
+
+    <div class="post-card__badges"><span class="badge badge--device">PC 端</span><span class="badge badge--tag tag-accent">#团队协作</span><span class="badge badge--tag tag-orange">#语音开麦</span><span class="badge badge--tag tag-purple">#沉稳冷静</span></div>
+    <p class="post-card__desc">青铜新赛季上分，缺一个能补位的辅助，心态好最重要～输赢不重要开心就好。</p>
+
+    <div class="post-card__foot post-card__foot--team">
+      <div class="post-card__time">今晚 19:00-23:00</div>
+      <span class="post-card__action">查看详情 →</span>
+    </div>
+  </a>
+  <a class="post-card" href="detail.html?id=2" data-type="play" data-game="val" data-device="pc">
+    <div class="post-card__head">
+      <div class="post-card__avatar" style="--h:330"><img src="assets/avatar-xingci.jpg" alt="星辞Sora的头像" loading="lazy"></div>
+      <div class="post-card__user">
+        <div class="post-card__name">
+          星辞Sora
+          <span class="post-card__name-chip chip-coach">陪玩</span>
+        </div>
+        <div class="post-card__meta">周末全天在线</div>
+      </div>
+    </div>
+
+    <div class="post-card__game">
+      <div class="post-card__game-icon"><img src="assets/game-val.jpg" alt="无畏契约游戏画面" loading="lazy"></div>
+      <div class="post-card__game-info">
+        <div class="post-card__game-name">无畏契约</div>
+        <div class="post-card__game-sub">娱乐</div>
+      </div>
+    </div>
+
+    <div class="post-card__badges"><span class="badge badge--device">PC 端</span><span class="badge badge--tag tag-pink">#活泼话多</span><span class="badge badge--tag tag-orange">#语音开麦</span><span class="badge badge--tag tag-green">#带新手</span></div>
+    <p class="post-card__desc">萌新友好！主玩决斗位，陪你开黑唠嗑不骂人。一起欢乐最重要～</p>
+
+    <div class="post-card__foot ">
+      <div class="post-card__price"><span class="post-card__price-num">¥30</span><span class="post-card__price-unit">/ 局起</span></div>
+      <span class="post-card__action">立即预约 →</span>
+    </div>
+  </a>
+  <a class="post-card" href="detail.html?id=3" data-type="team" data-game="pubg" data-device="pc">
+    <div class="post-card__head">
+      <div class="post-card__avatar" style="--h:210"><img src="assets/avatar-juzi.jpg" alt="橘子汽水的头像" loading="lazy"></div>
+      <div class="post-card__user">
+        <div class="post-card__name">
+          橘子汽水
+          <span class="post-card__name-chip chip-leader">招募</span>
+        </div>
+        <div class="post-card__meta">每晚 20:00 后</div>
+      </div>
+    </div>
+
+    <div class="post-card__game">
+      <div class="post-card__game-icon"><img src="assets/game-pubg.jpg" alt="和平精英游戏画面" loading="lazy"></div>
+      <div class="post-card__game-info">
+        <div class="post-card__game-name">和平精英</div>
+        <div class="post-card__game-sub">开黑</div>
+      </div>
+    </div>
+
+    <div class="post-card__badges"><span class="badge badge--device">PC 端</span><span class="badge badge--tag tag-accent">#团队协作</span><span class="badge badge--tag tag-green">#耐心友好</span></div>
+    <p class="post-card__desc">三缺一！吃鸡小分队再组一个队友，段位不限，会标点会听指挥就行。</p>
+
+    <div class="post-card__foot post-card__foot--team">
+      <div class="post-card__time">每晚 20:00 后</div>
+      <span class="post-card__action">查看详情 →</span>
+    </div>
+  </a>
+  <a class="post-card" href="detail.html?id=4" data-type="play" data-game="delta" data-device="pc">
+    <div class="post-card__head">
+      <div class="post-card__avatar" style="--h:150"><img src="assets/avatar-yunqi.jpg" alt="云栖Violet的头像" loading="lazy"></div>
+      <div class="post-card__user">
+        <div class="post-card__name">
+          云栖Violet
+          <span class="post-card__name-chip chip-coach">陪玩</span>
+        </div>
+        <div class="post-card__meta">周二周四全天</div>
+      </div>
+    </div>
+
+    <div class="post-card__game">
+      <div class="post-card__game-icon"><img src="assets/game-delta.jpg" alt="三角洲行动游戏画面" loading="lazy"></div>
+      <div class="post-card__game-info">
+        <div class="post-card__game-name">三角洲行动</div>
+        <div class="post-card__game-sub">娱乐</div>
+      </div>
+    </div>
+
+    <div class="post-card__badges"><span class="badge badge--device">PC 端</span><span class="badge badge--tag tag-purple">#沉稳冷静</span><span class="badge badge--tag tag-green">#带新手</span></div>
+    <p class="post-card__desc">烽火地带和全面战场都能约，跑刀摸金或团队配合都行，新手路线我带，轻松不催进度。</p>
+
+    <div class="post-card__foot ">
+      <div class="post-card__price"><span class="post-card__price-num">¥25</span><span class="post-card__price-unit">/ 局起</span></div>
+      <span class="post-card__action">立即预约 →</span>
+    </div>
+  </a>
+  <a class="post-card" href="detail.html?id=5" data-type="team" data-game="steam" data-device="pc">
+    <div class="post-card__head">
+      <div class="post-card__avatar" style="--h:265"><img src="assets/avatar-mumian.jpg" alt="木棉不是棉花的头像" loading="lazy"></div>
+      <div class="post-card__user">
+        <div class="post-card__name">
+          木棉不是棉花
+          <span class="post-card__name-chip chip-leader">招募</span>
+        </div>
+        <div class="post-card__meta">随缘在线</div>
+      </div>
+    </div>
+
+    <div class="post-card__game">
+      <div class="post-card__game-icon"><img src="assets/game-steam.jpg" alt="Steam 游戏游戏画面" loading="lazy"></div>
+      <div class="post-card__game-info">
+        <div class="post-card__game-name">Steam 游戏</div>
+        <div class="post-card__game-sub">开黑</div>
+      </div>
+    </div>
+
+    <div class="post-card__badges"><span class="badge badge--device">PC 端</span><span class="badge badge--tag tag-accent">#战术流</span><span class="badge badge--tag tag-green">#耐心友好</span><span class="badge badge--tag tag-orange">#语音开麦</span></div>
+    <p class="post-card__desc">Steam 联机游戏都可以约，双人成行、胡闹厨房或生存建造都行，找合得来的队友一起开黑。</p>
+
+    <div class="post-card__foot post-card__foot--team">
+      <div class="post-card__time">随缘在线</div>
+      <span class="post-card__action">查看详情 →</span>
+    </div>
+  </a>
+  <a class="post-card flow-glow" href="detail.html?id=6" data-type="play" data-game="naraka" data-device="pc" style="--flow-x: 341.0000305175781px; --flow-y: 204.0937728881836px;">
+    <div class="post-card__head">
+      <div class="post-card__avatar" style="--h:265"><img src="assets/avatar-yexun.jpg" alt="夜巡者Nox的头像" loading="lazy"></div>
+      <div class="post-card__user">
+        <div class="post-card__name">
+          夜巡者Nox
+          <span class="post-card__name-chip chip-coach">陪玩</span>
+        </div>
+        <div class="post-card__meta">固定周三六</div>
+      </div>
+    </div>
+
+    <div class="post-card__game">
+      <div class="post-card__game-icon"><img src="assets/game-naraka.jpg" alt="永劫无间游戏画面" loading="lazy"></div>
+      <div class="post-card__game-info">
+        <div class="post-card__game-name">永劫无间</div>
+        <div class="post-card__game-sub">排位</div>
+      </div>
+    </div>
+
+    <div class="post-card__badges"><span class="badge badge--device">PC 端</span><span class="badge badge--tag tag-purple">#沉稳冷静</span><span class="badge badge--tag tag-accent">#战术流</span><span class="badge badge--tag tag-orange">#语音开麦</span></div>
+    <p class="post-card__desc">传火陪玩！太刀/阔刀双修，带你练振刀节奏，娱乐心态但认真教学。</p>
+
+    <div class="post-card__foot ">
+      <div class="post-card__price"><span class="post-card__price-num">¥40</span><span class="post-card__price-unit">/ 局起</span></div>
+      <span class="post-card__action">立即预约 →</span>
+    </div>
+  </a>
+  <a class="post-card flow-glow" href="detail.html?id=7" data-type="team" data-game="hok" data-device="mob" style="--flow-x: 376px; --flow-y: 265.1666564941406px;">
+    <div class="post-card__head">
+      <div class="post-card__avatar" style="--h:265"><img src="assets/avatar-nanfeng.jpg" alt="南风知意的头像" loading="lazy"></div>
+      <div class="post-card__user">
+        <div class="post-card__name">
+          南风知意
+          <span class="post-card__name-chip chip-leader">招募</span>
+        </div>
+        <div class="post-card__meta">今晚 20:00 后</div>
+      </div>
+    </div>
+
+    <div class="post-card__game">
+      <div class="post-card__game-icon"><img src="assets/game-hok.jpg" alt="王者荣耀游戏画面" loading="lazy"></div>
+      <div class="post-card__game-info">
+        <div class="post-card__game-name">王者荣耀</div>
+        <div class="post-card__game-sub">开黑</div>
+      </div>
+    </div>
+
+    <div class="post-card__badges"><span class="badge badge--device">手游</span><span class="badge badge--tag tag-pink">#活泼话多</span><span class="badge badge--tag tag-accent">#团队协作</span><span class="badge badge--tag tag-green">#带新手</span></div>
+    <p class="post-card__desc">王者峡谷四缺一，来个会游走的队友！输赢随缘，主要是想找人边打边唠。</p>
+
+    <div class="post-card__foot post-card__foot--team">
+      <div class="post-card__time">今晚 20:00 后</div>
+      <span class="post-card__action">查看详情 →</span>
+    </div>
+  </a></div>
+</section>
+
+<footer class="footer">
+  GameMate · 课程作业 Demo · 禁止代练 / 上分 / 包赢等违规内容
+</footer>
+
+<script src="app.js?v=19"></script>
+<script>
+  // 给当前激活的导航链接打标
+  document.querySelectorAll('.nav__link').forEach(a => {
+    if (location.pathname.endsWith(a.getAttribute('href'))) a.classList.add('is-active');
+  });
+</script>
+
+
+
+
+
+
+
+
+</body></html>

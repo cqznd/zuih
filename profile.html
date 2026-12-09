@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人主页 · GameMate</title>
+  <link rel="stylesheet" href="design.css?v=13">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-icon">G</span>GameMate
+    </a>
+    <div class="nav__search">
+      <svg class="nav__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input placeholder="搜索">
+    </div>
+    <div class="nav__right">
+      <a class="nav__link" href="index.html">首页</a>
+      <a class="nav__link" href="publish.html"><span class="btn--nav-primary">＋ 发帖</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding-top: var(--sp-8); padding-bottom: var(--sp-16)">
+
+  <!-- 头像 / 简介 / 统计 -->
+  <div class="profile-hero">
+    <div class="profile-hero__avatar" style="--h:190"><img src="assets/avatar-wanfeng.jpg" alt="晚风不凉的头像"></div>
+    <div class="profile-hero__info">
+      <div class="profile-hero__name">晚风不凉</div>
+      <div class="profile-hero__tagline">青铜老咸鱼 · 脾气好 · 开不开麦都行 · 输赢不重要</div>
+      <div class="post-card__badges" style="margin-top: var(--sp-3)">
+        <span class="badge badge--device">PC 端</span>
+        <span class="badge badge--tag tag-green">#耐心友好</span>
+        <span class="badge badge--tag tag-accent">#语音开麦</span>
+        <span class="badge badge--tag tag-purple">#沉稳冷静</span>
+      </div>
+      <div class="profile-hero__stats" style="margin-top: var(--sp-5)">
+        <div>
+          <div class="profile-hero__stat-num">12</div>
+          <div class="profile-hero__stat-label">发布帖子</div>
+        </div>
+        <div>
+          <div class="profile-hero__stat-num">8</div>
+          <div class="profile-hero__stat-label">累计组队</div>
+        </div>
+        <div>
+          <div class="profile-hero__stat-num">24</div>
+          <div class="profile-hero__stat-label">获赞数</div>
+        </div>
+        <div>
+          <div class="profile-hero__stat-num">4.9</div>
+          <div class="profile-hero__stat-label">综合评分</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction: column; gap: var(--sp-3)">
+      <a class="btn btn--primary" href="publish.html">＋ 发布新帖</a>
+      <a class="btn btn--ghost" href="#">编辑资料</a>
+    </div>
+  </div>
+
+  <!-- 游戏履历档案：独立大面板，可折叠 -->
+  <section class="game-dossier glass-frame is-open" id="game-dossier" aria-labelledby="game-dossier-title">
+    <header class="game-dossier__header">
+      <div class="game-dossier__heading">
+        <div class="game-dossier__eyebrow">PERSONAL GAME ARCHIVE <span>NO. 001</span></div>
+        <div class="game-dossier__title-row">
+          <span class="game-dossier__title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M4 7.5h16v12H4zM7 7.5v-3h10v3M8 12h8M8 15.5h5"/>
+            </svg>
+          </span>
+          <div>
+            <h2 id="game-dossier-title">游戏履历档案</h2>
+            <p>记录并肩作战的时刻，也收藏尚未完成的挑战。</p>
+          </div>
+        </div>
+      </div>
+      <div class="game-dossier__header-side">
+        <div class="game-dossier__quick-stats" aria-label="档案概览">
+          <div><strong>04</strong><span>游戏里程碑</span></div>
+          <div><strong>05<span>/12</span></strong><span>成就收藏</span></div>
+        </div>
+        <button class="game-dossier__toggle" id="game-dossier-toggle" type="button" aria-expanded="true" aria-controls="game-dossier-body">
+          <span class="game-dossier__toggle-label">收起档案</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m5 12 5-5 5 5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="game-dossier__collapse" id="game-dossier-body">
+      <div class="game-dossier__collapse-inner">
+        <div class="game-dossier__body">
+          <section class="dossier-section" aria-labelledby="timeline-title">
+            <div class="dossier-section__head">
+              <div class="dossier-section__heading">
+                <span class="dossier-section__number">01</span>
+                <div>
+                  <h3 id="timeline-title">游戏时间线</h3>
+                  <p>从第一次五黑，到每一次值得纪念的撤离。</p>
+                </div>
+              </div>
+              <span class="dossier-section__meta">2022 — 2026 · 4 个里程碑</span>
+            </div>
+
+            <div class="timeline-shell">
+              <div class="timeline-scroll" tabindex="0" aria-label="游戏时间线，可横向滚动">
+                <div class="game-timeline">
+                  <div class="game-timeline__ruler" aria-hidden="true"></div>
+                  <div class="game-timeline__line" aria-hidden="true"><span></span></div>
+                  <ol class="game-timeline__list" id="game-timeline-list"></ol>
+                </div>
+              </div>
+              <div class="timeline-shell__hint">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="5" y="2.5" width="10" height="15" rx="5"/><path d="M10 2.5v5"/>
+                </svg>
+                悬停或聚焦节点，查看当时的截图与个人备注
+              </div>
+            </div>
+          </section>
+
+          <section class="dossier-section dossier-achievements" aria-labelledby="achievements-title">
+            <div class="dossier-section__head">
+              <div class="dossier-section__heading">
+                <span class="dossier-section__number">02</span>
+                <div>
+                  <h3 id="achievements-title">成就收藏展柜</h3>
+                  <p>把闪亮的瞬间摆上展台，也为下一段故事留出位置。</p>
+                </div>
+              </div>
+              <span class="dossier-section__meta">COLLECTION · 05 / 12</span>
+            </div>
+
+            <div class="achievement-cabinet">
+              <div class="achievement-cabinet__top">
+                <div class="collection-progress">
+                  <div class="collection-progress__label">
+                    <span>收藏完成度</span>
+                    <strong>41.7% <small>5 / 12</small></strong>
+                  </div>
+                  <div class="collection-progress__bar" role="progressbar" aria-label="成就收藏进度" aria-valuemin="0" aria-valuemax="12" aria-valuenow="5">
+                    <span></span>
+                  </div>
+                </div>
+                <div class="achievement-legend" aria-label="展柜状态图例">
+                  <span class="achievement-legend__item achievement-legend__item--collected"><i></i>已收集 5</span>
+                  <span class="achievement-legend__item achievement-legend__item--empty"><i></i>空位 2</span>
+                  <span class="achievement-legend__item achievement-legend__item--locked"><i></i>未解锁 5</span>
+                </div>
+              </div>
+              <div class="achievement-grid" id="achievement-grid"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 时间线共享浮窗，由 JS 定位到当前里程碑 -->
+  <div class="timeline-popover" id="timeline-popover" role="tooltip" aria-hidden="true">
+    <div id="timeline-popover-content"></div>
+  </div>
+
+  <!-- Tab 切换 -->
+  <nav class="profile-tabs">
+    <div class="profile-tab is-active" data-tab="all">全部作品 (7)</div>
+    <div class="profile-tab" data-tab="team">组队招募</div>
+    <div class="profile-tab" data-tab="play">陪玩招募</div>
+    <div class="profile-tab" data-tab="fav">我的收藏</div>
+  </nav>
+
+  <!-- 卡片流 -->
+  <div class="post-grid" id="profile-grid">
+    <!-- 由 JS 渲染 -->
+  </div>
+</main>
+
+<footer class="footer">GameMate · 课程作业 Demo · 禁止代练 / 上分 / 包赢等违规内容</footer>
+
+<script src="app.js?v=13"></script>
+</body>
+</html>

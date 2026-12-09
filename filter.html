@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>筛选 · GameMate</title>
+  <link rel="stylesheet" href="design.css?v=13">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-icon">G</span>GameMate
+    </a>
+    <div class="nav__search">
+      <svg class="nav__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input placeholder="搜索游戏 / 搭子昵称">
+    </div>
+    <div class="nav__toggle">
+      <button class="nav__toggle-btn is-active" data-type="all">全部</button>
+      <button class="nav__toggle-btn" data-type="team">组队</button>
+      <button class="nav__toggle-btn" data-type="play">陪玩</button>
+    </div>
+    <div class="nav__right">
+      <a class="nav__link" href="index.html">首页</a>
+      <a class="nav__link" href="favorites.html">收藏</a>
+      <a class="nav__link" href="publish.html"><span class="btn--nav-primary">＋ 发帖</span></a>
+      <a href="profile.html" class="nav__avatar"><img src="assets/avatar-wanfeng.jpg" alt="晚风不凉的头像"></a>
+    </div>
+  </div>
+</header>
+
+<section class="container" style="padding-top: var(--sp-8); padding-bottom: var(--sp-16)">
+  <div class="section-head">
+    <h2 class="section-head__title">高级筛选</h2>
+    <a class="section-head__link reset" href="#">重置全部</a>
+  </div>
+
+  <div class="main-layout">
+    <!-- 侧边栏：分组筛选 -->
+    <aside class="sidebar">
+      <div class="sidebar__head">
+        <span class="sidebar__head-title">筛选条件</span>
+        <span class="sidebar__head-sub">5 组</span>
+      </div>
+
+      <div class="sidebar__group">
+        <div class="sidebar__label">帖子类型</div>
+        <div class="sidebar__options" data-group="type">
+          <div class="sidebar__opt is-selected" data-key="type" data-val="all">全部</div>
+          <div class="sidebar__opt" data-key="type" data-val="team">免费组队</div>
+          <div class="sidebar__opt" data-key="type" data-val="play">娱乐陪玩</div>
+        </div>
+      </div>
+
+      <div class="sidebar__group">
+        <div class="sidebar__label">游戏列表</div>
+        <div class="sidebar__options" data-group="game">
+          <div class="sidebar__opt is-selected" data-key="game" data-val="all">全部游戏 <span class="opt-count">7</span></div>
+          <div class="sidebar__opt" data-key="game" data-val="lol">英雄联盟</div>
+          <div class="sidebar__opt" data-key="game" data-val="val">无畏契约</div>
+          <div class="sidebar__opt" data-key="game" data-val="pubg">和平精英</div>
+          <div class="sidebar__opt" data-key="game" data-val="delta">三角洲行动</div>
+          <div class="sidebar__opt" data-key="game" data-val="steam">Steam 游戏</div>
+          <div class="sidebar__opt" data-key="game" data-val="naraka">永劫无间</div>
+          <div class="sidebar__opt" data-key="game" data-val="hok">王者荣耀</div>
+        </div>
+      </div>
+
+      <div class="sidebar__group">
+        <div class="sidebar__label">设备</div>
+        <div class="sidebar__options" data-group="device">
+          <div class="sidebar__opt is-selected" data-key="device" data-val="all">不限</div>
+          <div class="sidebar__opt" data-key="device" data-val="pc">PC / 主机</div>
+          <div class="sidebar__opt" data-key="device" data-val="mob">手游</div>
+        </div>
+      </div>
+
+      <div class="sidebar__group">
+        <div class="sidebar__label">可上线时段</div>
+        <div class="sidebar__options" data-group="time">
+          <div class="sidebar__opt is-selected" data-key="time" data-val="all">不限</div>
+          <div class="sidebar__opt" data-key="time" data-val="night">今晚 19-24 点</div>
+          <div class="sidebar__opt" data-key="time" data-val="week">工作日晚</div>
+          <div class="sidebar__opt" data-key="time" data-val="weekend">周末全天</div>
+          <div class="sidebar__opt" data-key="time" data-val="anytime">随缘在线</div>
+        </div>
+      </div>
+
+      <div class="sidebar__group">
+        <div class="sidebar__label">游戏模式</div>
+        <div class="sidebar__options" data-group="mode">
+          <div class="sidebar__opt is-selected" data-key="mode" data-val="all">不限</div>
+          <div class="sidebar__opt" data-key="mode" data-val="排位">排位</div>
+          <div class="sidebar__opt" data-key="mode" data-val="匹配">匹配</div>
+          <div class="sidebar__opt" data-key="mode" data-val="娱乐">娱乐</div>
+          <div class="sidebar__opt" data-key="mode" data-val="开黑">开黑</div>
+        </div>
+      </div>
+
+      <div class="sidebar__footer">
+        <button class="btn btn--ghost reset">↺ 重置筛选</button>
+      </div>
+    </aside>
+
+    <!-- 右侧结果 -->
+    <div>
+      <div class="section-head" style="margin-bottom: var(--sp-4)">
+        <h3 style="font-size: var(--fs-md); color: var(--text-muted); font-weight: 500">
+          找到 <span id="filter-count" style="color: var(--text-primary); font-weight: 700">7</span> 条帖子
+        </h3>
+      </div>
+      <div class="post-grid" id="filter-results"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">GameMate · 课程作业 Demo · 禁止代练 / 上分 / 包赢等违规内容</footer>
+
+<script src="app.js?v=13"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>帖子详情 · GameMate</title>
+  <link rel="stylesheet" href="design.css?v=13">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-icon">G</span>GameMate
+    </a>
+    <div class="nav__search">
+      <svg class="nav__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input placeholder="搜索">
+    </div>
+    <div class="nav__toggle">
+      <button class="nav__toggle-btn" data-type="all">全部</button>
+      <button class="nav__toggle-btn" data-type="team">组队</button>
+      <button class="nav__toggle-btn" data-type="play">陪玩</button>
+    </div>
+    <div class="nav__right">
+      <a class="nav__link" href="favorites.html">收藏</a>
+      <a class="nav__link" href="publish.html"><span class="btn--nav-primary">＋ 发帖</span></a>
+      <a href="profile.html" class="nav__avatar"><img src="assets/avatar-wanfeng.jpg" alt="晚风不凉的头像"></a>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding-top: var(--sp-8); padding-bottom: var(--sp-16)">
+  <div id="detail-main">
+    <!-- 详情主体由 JS 渲染 -->
+  </div>
+
+  <!-- 通用的"发帖"提示 -->
+  <div class="detail-section" style="text-align:center; padding: var(--sp-10)">
+    <p style="color: var(--text-muted); font-size: var(--fs-sm); margin-bottom: var(--sp-4)">
+      想发一个自己的帖子？招募搭子或提供陪玩都可以。
+    </p>
+    <a class="btn btn--primary" href="publish.html">＋ 去发帖</a>
+  </div>
+</main>
+
+<footer class="footer">GameMate · 课程作业 Demo · 禁止代练 / 上分 / 包赢等违规内容</footer>
+
+<script src="app.js?v=13"></script>
+</body>
+</html>

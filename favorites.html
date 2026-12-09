@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的收藏 · GameMate</title>
+  <link rel="stylesheet" href="design.css?v=13">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-icon">G</span>GameMate
+    </a>
+    <div class="nav__search">
+      <svg class="nav__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input placeholder="搜索">
+    </div>
+    <div class="nav__right">
+      <a class="nav__link" href="index.html">首页</a>
+      <a class="nav__link" href="filter.html">筛选</a>
+      <a class="nav__link" href="publish.html"><span class="btn--nav-primary">＋ 发帖</span></a>
+      <a href="profile.html" class="nav__avatar"><img src="assets/avatar-wanfeng.jpg" alt="晚风不凉的头像"></a>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding-top: var(--sp-8); padding-bottom: var(--sp-16)">
+  <h1 style="font-size: var(--fs-3xl); font-weight: 700; margin-bottom: var(--sp-2)">我的收藏</h1>
+  <p style="color: var(--text-muted); margin-bottom: var(--sp-8)">可以直接从这里跳回查看详情或预约哦～</p>
+
+  <div class="fav-head">
+    <button class="fav-tab is-active" data-type="all">全部收藏</button>
+    <button class="fav-tab" data-type="team">组队收藏</button>
+    <button class="fav-tab" data-type="play">陪玩收藏</button>
+  </div>
+
+  <div class="post-grid" id="fav-grid">
+    <!-- 由 JS 渲染 -->
+  </div>
+</main>
+
+<footer class="footer">GameMate · 课程作业 Demo · 禁止代练 / 上分 / 包赢等违规内容</footer>
+
+<script src="app.js?v=13"></script>
+</body>
+</html>

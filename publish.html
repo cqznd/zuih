@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发布帖子 · GameMate</title>
+  <link rel="stylesheet" href="design.css?v=13">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-icon">G</span>GameMate
+    </a>
+    <div class="nav__search">
+      <svg class="nav__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input placeholder="搜索">
+    </div>
+    <div class="nav__right">
+      <a class="nav__link" href="index.html">首页</a>
+      <a class="nav__link" href="favorites.html">收藏</a>
+      <a class="nav__link" href="profile.html">个人主页</a>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding-top: var(--sp-8); padding-bottom: var(--sp-16); max-width: 820px;">
+  <div class="section-head">
+    <h2 class="section-head__title">发布新帖子</h2>
+    <span style="font-size: var(--fs-sm); color: var(--text-muted)">
+      禁止代练 / 上分 / 包赢 等违规内容，陪玩仅限娱乐陪伴
+    </span>
+  </div>
+
+  <div class="form-card">
+
+    <!-- Step 1：选择类型 -->
+    <div class="form-section">
+      <h3 class="form-section__title">1. 选择帖子类型</h3>
+      <div class="form-type-switch">
+        <label class="form-type-option is-selected" data-type="team">
+          <div class="form-type-option__icon">组</div>
+          <div class="form-type-option__title">免费组队招募</div>
+          <div class="form-type-option__desc">缺人一起开黑，纯粹快乐游戏</div>
+        </label>
+        <label class="form-type-option" data-type="play">
+          <div class="form-type-option__icon">陪</div>
+          <div class="form-type-option__title">娱乐陪玩招募</div>
+          <div class="form-type-option__desc">娱乐陪伴开黑，不是代练上分</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 2：游戏信息 -->
+    <div class="form-section">
+      <h3 class="form-section__title">2. 游戏信息</h3>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-field__label">游戏 <span class="req">*</span></label>
+          <select id="gameSelect" class="form-field__select">
+            <!-- 由 JS 注入 -->
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-field__label">可上线时间 <span class="req">*</span></label>
+          <input class="form-field__input" value="今晚 19:00-23:00" placeholder="例如：今晚 19-24 点 / 周末全天">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-field__label">设备 <span class="req">*</span></label>
+          <div class="form-tag-group" data-group="device">
+            <button class="form-tag-btn is-selected">PC / 主机</button>
+            <button class="form-tag-btn">手游</button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-field__label">游戏模式</label>
+          <select class="form-field__select">
+            <option>排位</option>
+            <option>匹配</option>
+            <option>娱乐</option>
+            <option>开黑</option>
+            <option>新手友好</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3：陪玩价格（默认隐藏，选陪玩时显示） -->
+    <div class="form-section" id="priceField">
+      <h3 class="form-section__title">3. 参考价格（陪玩）</h3>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-field__label">参考价格 <span class="req">*</span></label>
+          <input class="form-field__input" type="number" value="30" min="5" max="500">
+        </div>
+        <div class="form-field">
+          <label class="form-field__label">计价方式</label>
+          <select class="form-field__select">
+            <option>¥ / 局</option>
+            <option>¥ / 小时</option>
+            <option>¥ / 场次</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field__hint">价格仅作参考，最终以双方沟通为准。禁止代练/上分/包赢类表述。</div>
+    </div>
+
+    <!-- Step 4：自我介绍 -->
+    <div class="form-section">
+      <h3 class="form-section__title">
+        4. 帖子介绍
+        <span style="font-size: var(--fs-xs); color: var(--text-muted); font-weight: 400">（可以聊聊你的性格、擅长什么、想找什么样的搭子）</span>
+      </h3>
+      <textarea class="form-field__textarea" placeholder="例如：青铜老咸鱼，心态好脾气佳。缺人排位开黑，输赢不重要开心就好～话多话少都能接，开不开麦都 OK">青铜老咸鱼，心态好脾气佳。缺人排位开黑，输赢不重要开心就好～话多话少都能接，开不开麦都 OK。</textarea>
+
+      <div class="form-field" style="margin-top: var(--sp-5)">
+        <label class="form-field__label">性格标签（最多选 3 个）</label>
+        <div class="form-tag-group" data-group="tags">
+          <button class="form-tag-btn is-selected">团队协作</button>
+          <button class="form-tag-btn is-selected">耐心友好</button>
+          <button class="form-tag-btn">活泼话多</button>
+          <button class="form-tag-btn">沉稳冷静</button>
+          <button class="form-tag-btn">语音开麦</button>
+          <button class="form-tag-btn">带新手</button>
+          <button class="form-tag-btn">战术流</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5：配图 -->
+    <div class="form-section">
+      <h3 class="form-section__title">5. 配图（可选）</h3>
+      <div class="form-upload">
+        <div class="form-upload__icon">＋</div>
+        <div class="form-upload__text">点击上传或拖拽图片到此处</div>
+        <div class="form-upload__hint">支持 JPG / PNG，最多 3 张，单张 ≤ 5MB</div>
+      </div>
+    </div>
+
+    <!-- 底部按钮 -->
+    <div class="form-actions">
+      <a class="btn btn--ghost" href="index.html">取消</a>
+      <button class="btn btn--primary" id="submitBtn">发布帖子</button>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">GameMate · 课程作业 Demo · 禁止代练 / 上分 / 包赢等违规内容</footer>
+
+<script src="app.js?v=13"></script>
+</body>
+</html>
